@@ -17,6 +17,10 @@ app.post("/login", (req, res) => {
   res.status(result.status).json(result.body);
 });
 
+app.get("/redirect", (req, res) => {
+  res.redirect(String(req.query.next));
+});
+
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   app.listen(port, () => {
     console.log(`bum-app listening on port ${port}`);
